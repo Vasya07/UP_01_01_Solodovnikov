@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="455d2952b4fc4598ba151e505d604e11" Name="Diagram1">
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Article" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Availablesizes" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Category" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Manufacturer" Width="1.5" PointX="0.75" PointY="9.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Names" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Orders" Width="1.5" PointX="3" PointY="22.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.OrderStatus" Width="1.5" PointX="0.75" PointY="19.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.PickupPoint" Width="1.5" PointX="0.75" PointY="22" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Postavshik" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Products" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Sizes" Width="1.5" PointX="0.75" PointY="16.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Stock" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.UserRoles" Width="1.5" PointX="1.5" PointY="28.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="UP_01_01_ShoesModel.Users" Width="1.5" PointX="0.75" PointY="24.875" IsExpanded="true" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Products_Article" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Stock_Availablesizes" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Products_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Products_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Products_Names" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Orders_OrderStatus" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Orders_PickupPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Products_Postavshik" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Products_Sizes" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Stock_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="UP_01_01_ShoesModel.FK_Users_UserRoles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
