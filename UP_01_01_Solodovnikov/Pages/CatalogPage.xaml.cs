@@ -1,8 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 
 namespace UP_01_01_Solodovnikov.Pages
@@ -13,6 +14,8 @@ namespace UP_01_01_Solodovnikov.Pages
         private int _roleId;
         private UP_01_01_ShoesEntities _db = new UP_01_01_ShoesEntities();
         private List<ProductViewModel> _allProducts = new List<ProductViewModel>();
+        private bool _filtersReady;
+        private static bool _isProductWindowOpen;
 
         public CatalogPage(string username, int roleId)
         {
@@ -35,9 +38,39 @@ namespace UP_01_01_Solodovnikov.Pages
                     ControlPanel.Visibility = Visibility.Collapsed;
                 }
             }
+            if (AddProductButton != null)
+            {
+                AddProductButton.Visibility = _roleId == 1 ? Visibility.Visible : Visibility.Collapsed;
+            }
+
+            LoadSuppliers();
             LoadData();
+            _filtersReady = true;
+
             if (SearchTextBox != null && DiscountFilterComboBox != null && SortComboBox != null) ApplyFilters();
             else ProductsListBox.ItemsSource = _allProducts;
+        }
+
+        private void LoadSuppliers()
+        {
+            var suppliers = _db.Postavshik
+                .AsNoTracking()
+                .OrderBy(p => p.postavshik_name)
+                .Select(p => new SupplierFilterItem
+                {
+                    SupplierId = p.postavshik_id,
+                    SupplierName = p.postavshik_name
+                })
+                .ToList();
+
+            suppliers.Insert(0, new SupplierFilterItem
+            {
+                SupplierId = 0,
+                SupplierName = "Все поставщики"
+            });
+
+            SupplierFilterComboBox.ItemsSource = suppliers;
+            SupplierFilterComboBox.SelectedIndex = 0;
         }
 
         private void LoadData()
@@ -69,6 +102,7 @@ namespace UP_01_01_Solodovnikov.Pages
                         SupplierName = p.Postavshik?.postavshik_name ?? "Неизвестно",
                         Price = p.price,
                         UnitName = p.unit_measure ?? "шт.",
+                        SupplierId = p.postavshik_id,
                         Quantity = p.Stock.Sum(s => s.quantity),
                         Discount = p.current_discount,
                         ImagePath = GetImagePath(p.photo)
@@ -133,6 +167,13 @@ namespace UP_01_01_Solodovnikov.Pages
             else if (DiscountFilterComboBox?.SelectedIndex == 3)
                 filtered = filtered.Where(p => p.Discount >= 19);
 
+            var selectedSupplier = SupplierFilterComboBox?.SelectedItem as SupplierFilterItem;
+
+            if (selectedSupplier != null && selectedSupplier.SupplierId != 0)
+            {
+                filtered = filtered.Where(p => p.SupplierId == selectedSupplier.SupplierId);
+            }
+
             switch (SortComboBox?.SelectedIndex)
             {
                 case 1: filtered = filtered.OrderBy(p => p.Price); break;
@@ -145,9 +186,90 @@ namespace UP_01_01_Solodovnikov.Pages
             if (ProductsListBox != null) ProductsListBox.ItemsSource = filtered.ToList();
         }
 
-        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e) => ApplyFilters();
-        private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
-        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
+        private void SearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (_filtersReady) ApplyFilters();
+        }
+
+        private void DiscountFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_filtersReady) ApplyFilters();
+        }
+
+        private void SupplierFilterComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_filtersReady) ApplyFilters();
+        }
+
+        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (_filtersReady) ApplyFilters();
+        }
+
+        private void AddProduct_Click(object sender, RoutedEventArgs e)
+        {
+            if (_roleId != 1)
+            {
+                return;
+            }
+
+            OpenProductWindow(0);
+        }
+
+        private void ProductItem_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (_roleId != 1)
+            {
+                return;
+            }
+
+            var item = (sender as ListBoxItem)?.DataContext as ProductViewModel;
+
+            if (item != null)
+            {
+                OpenProductWindow(item.ProductId);
+            }
+        }
+
+        private void OpenProductWindow(int productId)
+        {
+            if (_roleId != 1 || _isProductWindowOpen)
+            {
+                return;
+            }
+
+            _isProductWindowOpen = true;
+
+            try
+            {
+                var window = new ProductEditWindow(productId);
+
+                if (!window.IsReady)
+                {
+                    return;
+                }
+
+                window.Owner = Window.GetWindow(this);
+
+                if (window.ShowDialog() == true)
+                {
+                    LoadData();
+                    ApplyFilters();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Не удалось открыть форму товара. Проверьте подключение к базе данных. " +
+                    "Подробности: " + ex.Message,
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                _isProductWindowOpen = false;
+            }
+        }
+
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
             // Для гостя можно сразу выходить из системы (без подтверждения выхода)
@@ -165,6 +287,7 @@ namespace UP_01_01_Solodovnikov.Pages
     public class ProductViewModel
     {
         public int ProductId { get; set; }
+        public int SupplierId { get; set; }
         public string ImagePath { get; set; }
         public string ProductName { get; set; }
         public string CategoryName { get; set; }
@@ -207,5 +330,11 @@ namespace UP_01_01_Solodovnikov.Pages
                 return new SolidColorBrush(Colors.Black);
             }
         }
+    }
+
+    public class SupplierFilterItem
+    {
+        public int SupplierId { get; set; }
+        public string SupplierName { get; set; }
     }
 }
