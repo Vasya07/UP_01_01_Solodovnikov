@@ -57,7 +57,7 @@ namespace UP_01_01_Solodovnikov.Pages
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Не удалось загрузить список заказов. Проверьте подключение к базе данных. " +
+                    "Не удалось загрузить список заказов. Проверьте подключение к базе данных " +
                     "Подробности: " + ex.Message,
                     "Ошибка загрузки заказов", MessageBoxButton.OK, MessageBoxImage.Error);
             }
