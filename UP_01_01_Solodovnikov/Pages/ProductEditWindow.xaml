@@ -38,11 +38,7 @@
             <Border Width="150" Height="100" BorderBrush="Gray" BorderThickness="1" Margin="0,0,10,0">
                 <Image x:Name="ProductImage" Stretch="Uniform"/>
             </Border>
-            <Button Content="Загрузить фото"
-                    Click="UploadPhoto_Click"
-                    ToolTip="Изображение не более 300x200 пикселей"
-                    VerticalAlignment="Center"
-                    Padding="10,5"
+            <Button Content="Загрузить фото" Click="UploadPhoto_Click" ToolTip="Изображение не более 300x200 пикселей" VerticalAlignment="Center" Padding="10,5"
                     Background="#7FFF00"
                     Foreground="Black"/>
         </StackPanel>

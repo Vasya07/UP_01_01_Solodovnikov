@@ -14,7 +14,7 @@
                     Visibility="Collapsed"/>
             <Button x:Name="OrdersButton" Content="Заказы" Click="Orders_Click" Background="#7FFF00" Foreground="Black" Padding="10,2" Margin="0,0,10,0"
                     Visibility="Collapsed"/>
-            <Button Content="Выход" Click="Logout_Click" Background="#00FA9A" Foreground="White" Padding="10,2"/>
+            <Button Content="Выход" Click="Logout_Click" Background="#00FA9A" Foreground="Black" Padding="10,2"/>
         </StackPanel>
 
         <StackPanel x:Name="ControlPanel" Orientation="Horizontal" VerticalAlignment="Top" Margin="10,40,10,0">
