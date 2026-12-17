@@ -17,6 +17,14 @@
                     Padding="10,2"
                     Margin="0,0,10,0"
                     Visibility="Collapsed"/>
+            <Button x:Name="OrdersButton"
+                    Content="Заказы"
+                    Click="Orders_Click"
+                    Background="#7FFF00"
+                    Foreground="Black"
+                    Padding="10,2"
+                    Margin="0,0,10,0"
+                    Visibility="Collapsed"/>
             <Button Content="Выход" Click="Logout_Click" Background="#6A5ACD" Foreground="White" Padding="10,2"/>
         </StackPanel>
 

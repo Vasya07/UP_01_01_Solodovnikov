@@ -43,6 +43,13 @@ namespace UP_01_01_Solodovnikov.Pages
                 AddProductButton.Visibility = _roleId == 1 ? Visibility.Visible : Visibility.Collapsed;
             }
 
+            if (OrdersButton != null)
+            {
+                OrdersButton.Visibility = (_roleId == 1 || _roleId == 2)
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+            }
+
             LoadSuppliers();
             LoadData();
             _filtersReady = true;
@@ -268,6 +275,16 @@ namespace UP_01_01_Solodovnikov.Pages
             {
                 _isProductWindowOpen = false;
             }
+        }
+
+        private void Orders_Click(object sender, RoutedEventArgs e)
+        {
+            if (_roleId != 1 && _roleId != 2)
+            {
+                return;
+            }
+
+            NavigationService?.Navigate(new OrdersPage(_currentUser, _roleId));
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e)
