@@ -10,7 +10,7 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,10,0">
             <TextBlock x:Name="UserNameTextBlock" FontWeight="Bold" Margin="0,0,15,0" VerticalAlignment="Center"/>
             <Button x:Name="CounterKolichestvoEdinic" Content="Рассчитывать целое количество условных единиц" Click="CountColichestvo_Click"
-                    Background="#00FA9A" Foreground="Black" Padding="10,2"/>
+                    Background="#7FFF00" Foreground="Black" Padding="10,2" Margin="0,0,10,0"/>
             <Button x:Name="AddOrderButton" Content="Добавить заказ" Click="AddOrder_Click" Background="#00FA9A" Foreground="Black" Padding="10,2"
                     Margin="0,0,10,0"
                     Visibility="Collapsed"/>

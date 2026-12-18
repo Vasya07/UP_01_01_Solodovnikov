@@ -4,7 +4,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using WSUniversalLib;
 
 namespace UP_01_01_Solodovnikov.Pages
 {
@@ -172,7 +171,9 @@ namespace UP_01_01_Solodovnikov.Pages
             }
         }
         private void CountColichestvo_Click(object sender, RoutedEventArgs e) {
-            MessageBox.Show("Метод работает!");
+            var window = new PurchaseVolumeWindow();
+            window.Owner = Window.GetWindow(this);
+            window.ShowDialog();
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
